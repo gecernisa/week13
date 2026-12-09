@@ -10,8 +10,9 @@ except FileNotFoundError:
     name=input("New hero name: ")
     player= hero.new_hero(name)
 
-gold.enemy=hero.adventure()
+gold,enemy=hero.adventure()
 player["gold"]+= gold
+player ["level"]= hero.level_for(player["gold"])
 player["last_played"] = datetime.now().strftime("%Y-%m-%d %H:%M")
 with open ("hero_save.json","w") as f:
     json.dump(player,f,indent=4)
